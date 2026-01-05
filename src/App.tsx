@@ -196,19 +196,19 @@ export default function App() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen px-6 py-10 bg-clay-50">
-        <div className="space-y-3 mb-10">
-          <div className="h-4 w-32 bg-clay-200 rounded animate-pulse" />
-          <div className="h-8 w-64 bg-clay-200 rounded animate-pulse" />
-          <div className="h-4 w-96 bg-clay-200 rounded animate-pulse" />
+      <div className="min-h-screen px-4 py-6 bg-gradient-to-br from-sky-50 via-white to-save-50">
+        <div className="space-y-4 mb-8">
+          <div className="h-6 w-40 bg-sky-200 rounded-xl animate-pulse" />
+          <div className="h-12 w-64 bg-gradient-to-r from-sky-300 to-spend-300 rounded-xl animate-pulse" />
+          <div className="h-5 w-96 bg-clay-200 rounded-xl animate-pulse" />
         </div>
-        <div className="grid gap-4 md:grid-cols-3">
+        <div className="grid gap-6 md:grid-cols-3">
           <BucketSkeleton />
           <BucketSkeleton />
           <BucketSkeleton />
         </div>
-        <div className="mt-12 space-y-3">
-          <div className="h-6 w-32 bg-clay-200 rounded animate-pulse" />
+        <div className="mt-10 space-y-4">
+          <div className="h-8 w-48 bg-clay-200 rounded-xl animate-pulse" />
           <HistorySkeleton />
           <HistorySkeleton />
         </div>
@@ -217,37 +217,60 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen px-6 py-10 bg-clay-50">
-      <header className="space-y-3">
+    <div className="min-h-screen px-4 py-6 bg-gradient-to-br from-sky-50 via-white to-save-50">
+      <header className="space-y-4 mb-8">
         <div className="flex items-center justify-between">
-          <p className="text-sm uppercase tracking-[0.2em] text-clay-500">
+          <motion.p
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            className="text-base font-bold uppercase tracking-wider text-sky-600"
+          >
             {t('app.subtitle')}
-          </p>
-          <button
+          </motion.p>
+          <motion.button
+            whileHover={{ scale: 1.1, rotate: 90 }}
+            whileTap={{ scale: 0.9 }}
             onClick={() => setShowSettings(true)}
-            className="rounded-full p-2 text-clay-500 hover:bg-clay-100 hover:text-clay-700 transition"
+            className="rounded-full p-3 bg-white shadow-md text-clay-600 hover:bg-sky-50 hover:text-sky-600 transition"
             aria-label={t('button.settings')}
           >
-            <FiSettings size={20} />
-          </button>
+            <FiSettings size={24} />
+          </motion.button>
         </div>
-        <h1 className="text-3xl font-semibold text-clay-900">{t('app.title')}</h1>
-        <p className="text-base text-clay-700 max-w-xl">{t('app.description')}</p>
+        <motion.h1
+          initial={{ opacity: 0, y: -10 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="text-5xl font-bold bg-gradient-to-r from-sky-600 via-spend-600 to-save-600 bg-clip-text text-transparent"
+        >
+          {t('app.title')}
+        </motion.h1>
+        <motion.p
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.1 }}
+          className="text-lg text-clay-700 max-w-xl font-medium"
+        >
+          {t('app.description')}
+        </motion.p>
         {totalBalance > 0 && (
           <motion.div
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="mt-4 inline-flex items-center gap-2 rounded-full bg-clay-100 px-4 py-2"
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            whileHover={{ scale: 1.05 }}
+            className="mt-6 inline-flex items-center gap-3 rounded-2xl bg-gradient-to-r from-sky-500 to-spend-500 px-6 py-4 shadow-lg"
           >
-            <span className="text-sm font-medium text-clay-600">{t('balance.total')}:</span>
-            <span className="text-lg font-bold text-clay-900">
-              {formatCurrency(totalBalance, settings.currency, settings.locale)}
-            </span>
+            <FaCoins size={28} className="text-white" />
+            <div className="flex flex-col">
+              <span className="text-sm font-semibold text-white/90">{t('balance.total')}</span>
+              <span className="text-2xl font-bold text-white">
+                {formatCurrency(totalBalance, settings.currency, settings.locale)}
+              </span>
+            </div>
           </motion.div>
         )}
       </header>
 
-      <section className="mt-10 grid gap-4 md:grid-cols-3">
+      <section className="mt-8 grid gap-6 md:grid-cols-3">
         {buckets.map((bucket, index) => {
           const Icon = bucket.icon;
           const goal = goals.find((g) => g.bucket === bucket.id);
@@ -257,25 +280,31 @@ export default function App() {
 
           const bucketColors = {
             spend: {
-              iconBg: 'bg-spend-100',
-              iconColor: 'text-spend-600',
-              border: 'border-spend-200',
-              button: 'border-spend-200 text-spend-700 hover:bg-spend-50',
+              gradient: 'from-spend-400 to-spend-600',
+              iconBg: 'bg-spend-500',
+              iconColor: 'text-white',
+              cardBg: 'bg-gradient-to-br from-spend-50 to-spend-100',
+              text: 'text-spend-800',
               progress: 'bg-spend-500',
+              button: 'bg-spend-500 hover:bg-spend-600 text-white',
             },
             save: {
-              iconBg: 'bg-save-100',
-              iconColor: 'text-save-600',
-              border: 'border-save-200',
-              button: 'border-save-200 text-save-700 hover:bg-save-50',
+              gradient: 'from-save-400 to-save-600',
+              iconBg: 'bg-save-500',
+              iconColor: 'text-white',
+              cardBg: 'bg-gradient-to-br from-save-50 to-save-100',
+              text: 'text-save-800',
               progress: 'bg-save-500',
+              button: 'bg-save-500 hover:bg-save-600 text-white',
             },
             give: {
-              iconBg: 'bg-give-100',
-              iconColor: 'text-give-600',
-              border: 'border-give-200',
-              button: 'border-give-200 text-give-700 hover:bg-give-50',
+              gradient: 'from-give-400 to-give-600',
+              iconBg: 'bg-give-500',
+              iconColor: 'text-white',
+              cardBg: 'bg-gradient-to-br from-give-50 to-give-100',
+              text: 'text-give-800',
               progress: 'bg-give-500',
+              button: 'bg-give-500 hover:bg-give-600 text-white',
             },
           };
 
@@ -284,21 +313,26 @@ export default function App() {
           return (
             <motion.div
               key={bucket.id}
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: index * 0.08, duration: 0.3 }}
-              className={`rounded-2xl border ${colors.border} bg-white p-5 shadow-sm hover:shadow-md transition-shadow`}
+              initial={{ opacity: 0, y: 20, scale: 0.95 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ delay: index * 0.1, duration: 0.4, type: "spring" }}
+              whileHover={{ y: -8, scale: 1.02 }}
+              className={`rounded-3xl ${colors.cardBg} p-6 shadow-xl border-2 border-white/50`}
             >
-              <div className="flex items-center justify-between">
-                <div className={`rounded-full ${colors.iconBg} p-2.5 ${colors.iconColor}`}>
-                  <Icon size={20} />
-                </div>
+              <div className="flex items-start justify-between mb-4">
+                <motion.div
+                  whileHover={{ scale: 1.1, rotate: 5 }}
+                  whileTap={{ scale: 0.95 }}
+                  className={`rounded-2xl ${colors.iconBg} p-4 shadow-lg`}
+                >
+                  <Icon size={32} className={colors.iconColor} />
+                </motion.div>
                 <motion.span
                   key={`${bucket.id}-${bucket.amount}`}
-                  initial={{ scale: 1.2, color: '#22c55e' }}
-                  animate={{ scale: 1, color: '#1f2937' }}
-                  transition={{ duration: 0.4 }}
-                  className="text-2xl font-bold text-clay-900"
+                  initial={{ scale: 1.3, color: '#22c55e' }}
+                  animate={{ scale: 1, color: colors.text }}
+                  transition={{ duration: 0.5, type: "spring" }}
+                  className={`text-3xl font-extrabold ${colors.text}`}
                 >
                   {formatCurrency(
                     bucket.amount,
@@ -307,17 +341,19 @@ export default function App() {
                   )}
                 </motion.span>
               </div>
-              <div className="mt-4 space-y-1">
-                <h2 className="text-lg font-semibold text-clay-900">
+              <div className="space-y-2 mb-4">
+                <h2 className={`text-2xl font-bold ${colors.text}`}>
                   {bucket.title}
                 </h2>
-                <p className="text-sm text-clay-600">{bucket.description}</p>
+                <p className={`text-base font-medium ${colors.text} opacity-80`}>
+                  {bucket.description}
+                </p>
               </div>
               {goal && bucket.id === 'save' && (
-                <div className="mt-4 space-y-1">
-                  <div className="flex items-center justify-between text-xs text-clay-600">
-                    <span>{goal.description}</span>
-                    <span>
+                <div className="mt-6 space-y-3 bg-white/60 rounded-2xl p-4">
+                  <div className="flex items-center justify-between">
+                    <span className={`text-sm font-bold ${colors.text}`}>{goal.description}</span>
+                    <span className={`text-sm font-bold ${colors.text}`}>
                       {formatCurrency(
                         bucket.amount,
                         settings.currency,
@@ -331,89 +367,103 @@ export default function App() {
                       )}
                     </span>
                   </div>
-                  <div className="h-2 bg-clay-100 rounded-full overflow-hidden">
+                  <div className="h-4 bg-white rounded-full overflow-hidden shadow-inner">
                     <motion.div
                       initial={{ width: 0 }}
                       animate={{ width: `${progress}%` }}
-                      transition={{ duration: 0.5, delay: index * 0.1 }}
-                      className={`h-full ${colors.progress} rounded-full`}
+                      transition={{ duration: 0.8, delay: index * 0.1, type: "spring" }}
+                      className={`h-full ${colors.progress} rounded-full shadow-lg`}
                     />
                   </div>
-                  <div className="flex items-center justify-end gap-2 mt-2">
-                    <button
+                  <div className="flex items-center justify-end gap-3 mt-3">
+                    <motion.button
+                      whileHover={{ scale: 1.05 }}
+                      whileTap={{ scale: 0.95 }}
                       onClick={() => setShowSetGoal(true)}
-                      className="text-save-600 hover:text-save-700 text-xs font-medium"
+                      className={`px-4 py-2 rounded-xl text-sm font-bold ${colors.button} shadow-md`}
                     >
                       {t('button.edit')}
-                    </button>
-                    <span className="text-clay-300">•</span>
-                    <button
+                    </motion.button>
+                    <motion.button
+                      whileHover={{ scale: 1.05 }}
+                      whileTap={{ scale: 0.95 }}
                       onClick={() => {
                         setGoalToDelete(goal.id);
                         setShowConfirmDelete(true);
                       }}
-                      className="text-clay-600 hover:text-clay-700 text-xs font-medium"
+                      className="px-4 py-2 rounded-xl text-sm font-bold bg-clay-200 hover:bg-clay-300 text-clay-800 shadow-md"
                     >
                       {t('button.delete')}
-                    </button>
+                    </motion.button>
                   </div>
                 </div>
               )}
               {bucket.id === 'save' && !goal && (
-                <button
+                <motion.button
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
                   onClick={() => setShowSetGoal(true)}
-                  className="mt-4 text-xs text-save-600 hover:text-save-700 font-medium"
+                  className={`mt-4 w-full px-4 py-3 rounded-xl text-base font-bold ${colors.button} shadow-lg`}
                 >
                   {t('button.setGoal')}
-                </button>
+                </motion.button>
               )}
             </motion.div>
           );
         })}
       </section>
 
-      <section className="mt-12 space-y-4">
-        <h3 className="text-lg font-semibold text-clay-900">
+      <section className="mt-10 space-y-6">
+        <motion.h3
+          initial={{ opacity: 0, x: -20 }}
+          animate={{ opacity: 1, x: 0 }}
+          className="text-3xl font-bold text-clay-800"
+        >
           {t('history.title')}
-        </h3>
+        </motion.h3>
         <div className="space-y-4">
           {history.length === 0 ? (
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              className="rounded-2xl border-2 border-dashed border-clay-300 bg-clay-50 px-6 py-12 text-center"
+              className="rounded-3xl border-4 border-dashed border-sky-300 bg-gradient-to-br from-sky-50 to-white px-8 py-16 text-center shadow-lg"
             >
               <motion.div
-                animate={{ y: [0, -8, 0] }}
+                animate={{ 
+                  y: [0, -12, 0],
+                  rotate: [0, 5, -5, 0]
+                }}
                 transition={{ duration: 2, repeat: Infinity }}
-                className="inline-block mb-4"
+                className="inline-block mb-6"
               >
-                <FaCoins size={48} className="text-clay-400" />
+                <FaCoins size={64} className="text-sky-400" />
               </motion.div>
-              <h3 className="text-lg font-semibold text-clay-900 mb-2">
+              <h3 className="text-2xl font-bold text-clay-800 mb-3">
                 {t('empty.noActivity.title')}
               </h3>
-              <p className="text-sm text-clay-600 mb-6 max-w-sm mx-auto">
+              <p className="text-lg text-clay-600 mb-8 max-w-sm mx-auto font-medium">
                 {t('empty.noActivity.description')}
               </p>
-              <button
+              <motion.button
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
                 onClick={() => {
                   // Trigger the floating action menu to open
                   const event = new KeyboardEvent('keydown', { key: '+' });
                   window.dispatchEvent(event);
                 }}
-                className="inline-flex items-center gap-2 rounded-full bg-clay-600 px-5 py-2.5 text-sm font-medium text-white hover:bg-clay-700 transition"
+                className="inline-flex items-center gap-3 rounded-2xl bg-gradient-to-r from-sky-500 to-spend-500 px-8 py-4 text-lg font-bold text-white shadow-xl hover:shadow-2xl transition"
               >
-                <FiPlus size={16} />
+                <FiPlus size={24} />
                 {t('empty.noActivity.action')}
-              </button>
+              </motion.button>
             </motion.div>
           ) : (
             history.map((group, groupIdx) => {
               if (group.type === 'group') {
                 return (
-                  <div key={group.label} className="space-y-2">
-                    <h4 className="text-xs font-semibold text-clay-500 uppercase tracking-wider px-1">
+                  <div key={group.label} className="space-y-3">
+                    <h4 className="text-base font-bold text-clay-600 uppercase tracking-wider px-2">
                       {group.label}
                     </h4>
                     {group.items.map((item: any, idx: number) => {
@@ -421,17 +471,18 @@ export default function App() {
                       return (
                         <motion.div
                           key={item.id}
-                          initial={{ opacity: 0, x: -12 }}
+                          initial={{ opacity: 0, x: -20 }}
                           animate={{ opacity: 1, x: 0 }}
-                          transition={{ delay: (groupIdx * 0.1) + (idx * 0.03), duration: 0.2 }}
-                          className="flex items-center justify-between rounded-2xl border border-clay-200 bg-white px-4 py-3 hover:shadow-sm transition-shadow"
+                          transition={{ delay: (groupIdx * 0.1) + (idx * 0.03), duration: 0.3 }}
+                          whileHover={{ x: 4, scale: 1.01 }}
+                          className="flex items-center justify-between rounded-2xl border-2 border-white bg-white px-5 py-4 shadow-md hover:shadow-lg transition-shadow"
                         >
-                          <div>
-                            <p className="font-medium text-clay-900">{item.title}</p>
-                            <p className="text-sm text-clay-600">{item.subtitle}</p>
+                          <div className="flex-1">
+                            <p className="text-lg font-bold text-clay-900 mb-1">{item.title}</p>
+                            <p className="text-sm text-clay-600 font-medium">{item.subtitle}</p>
                           </div>
                           <span
-                            className={`text-base font-bold ${
+                            className={`text-2xl font-extrabold ml-4 ${
                               isPositive ? 'text-save-600' : 'text-spend-600'
                             }`}
                           >

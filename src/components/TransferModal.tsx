@@ -105,35 +105,37 @@ export default function TransferModal({
         onClick={onClose}
       >
         <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
-          exit={{ opacity: 0, scale: 0.95 }}
-          transition={{ duration: 0.2 }}
-          className="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl"
+          initial={{ opacity: 0, scale: 0.9, y: 20 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          exit={{ opacity: 0, scale: 0.9, y: 20 }}
+          transition={{ duration: 0.3, type: "spring" }}
+          className="w-full max-w-md rounded-3xl bg-white p-8 shadow-2xl border-4 border-sky-200"
           onClick={(e) => e.stopPropagation()}
         >
-          <div className="flex items-center justify-between mb-4">
-            <h2 className="text-xl font-semibold text-clay-900">
+          <div className="flex items-center justify-between mb-6">
+            <h2 className="text-3xl font-bold bg-gradient-to-r from-sky-600 to-spend-600 bg-clip-text text-transparent">
               {t('modal.transfer.title')}
             </h2>
-            <button
+            <motion.button
+              whileHover={{ scale: 1.1, rotate: 90 }}
+              whileTap={{ scale: 0.9 }}
               onClick={onClose}
-              className="rounded-full p-1 text-clay-500 hover:bg-clay-100 hover:text-clay-700"
+              className="rounded-full p-2 text-clay-500 hover:bg-sky-50 hover:text-sky-600 transition"
             >
-              <FiX size={20} />
-            </button>
+              <FiX size={24} />
+            </motion.button>
           </div>
 
-          <form onSubmit={handleSubmit} className="space-y-4">
+          <form onSubmit={handleSubmit} className="space-y-6">
             <div>
-              <label className="block text-sm font-medium text-clay-700 mb-1">
+              <label className="block text-lg font-bold text-clay-800 mb-2">
                 {t('modal.transfer.amount')}
               </label>
               <input
                 type="number"
                 value={amount}
                 onChange={(e) => setAmount(e.target.value)}
-                className="w-full rounded-lg border border-clay-200 px-4 py-2 text-clay-900 focus:border-clay-400 focus:outline-none"
+                className="w-full rounded-2xl border-2 border-sky-200 px-5 py-4 text-2xl font-bold text-clay-900 focus:border-sky-400 focus:outline-none focus:ring-4 focus:ring-sky-100"
                 placeholder="0"
                 min="0"
                 step="1"
@@ -144,7 +146,7 @@ export default function TransferModal({
 
             <div className="grid grid-cols-3 gap-4 items-end">
               <div className="flex-1">
-                <label className="block text-sm font-medium text-clay-700 mb-1">
+                <label className="block text-base font-bold text-clay-800 mb-2">
                   {t('modal.transfer.from')}
                 </label>
                 <select
@@ -158,7 +160,7 @@ export default function TransferModal({
                       setTo(options[0] as 'spend' | 'save' | 'give');
                     }
                   }}
-                  className="w-full rounded-lg border border-clay-200 px-4 py-2 text-clay-900 focus:border-clay-400 focus:outline-none"
+                  className="w-full rounded-xl border-2 border-clay-200 px-4 py-3 text-base font-semibold text-clay-900 focus:border-sky-400 focus:outline-none focus:ring-2 focus:ring-sky-200"
                 >
                   {bucketOptions.map((opt) => (
                     <option key={opt.value} value={opt.value}>
@@ -169,11 +171,16 @@ export default function TransferModal({
               </div>
 
               <div className="flex justify-center pb-2">
-                <FiArrowRight className="text-clay-400" size={20} />
+                <motion.div
+                  animate={{ x: [0, 4, 0] }}
+                  transition={{ duration: 1.5, repeat: Infinity }}
+                >
+                  <FiArrowRight className="text-sky-500" size={28} />
+                </motion.div>
               </div>
 
               <div className="flex-1">
-                <label className="block text-sm font-medium text-clay-700 mb-1">
+                <label className="block text-base font-bold text-clay-800 mb-2">
                   {t('modal.transfer.to')}
                 </label>
                 <select
@@ -187,7 +194,7 @@ export default function TransferModal({
                       setFrom(options[0] as 'spend' | 'save' | 'give');
                     }
                   }}
-                  className="w-full rounded-lg border border-clay-200 px-4 py-2 text-clay-900 focus:border-clay-400 focus:outline-none"
+                  className="w-full rounded-xl border-2 border-clay-200 px-4 py-3 text-base font-semibold text-clay-900 focus:border-sky-400 focus:outline-none focus:ring-2 focus:ring-sky-200"
                 >
                   {bucketOptions.map((opt) => (
                     <option key={opt.value} value={opt.value}>
@@ -198,21 +205,25 @@ export default function TransferModal({
               </div>
             </div>
 
-            <div className="flex gap-3 pt-4">
-              <button
+            <div className="flex gap-4 pt-4">
+              <motion.button
                 type="button"
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
                 onClick={onClose}
-                className="flex-1 rounded-full border border-clay-200 px-4 py-2 text-sm font-medium text-clay-700 transition hover:border-clay-300"
+                className="flex-1 rounded-2xl border-2 border-clay-300 px-6 py-4 text-base font-bold text-clay-700 transition hover:border-clay-400 hover:bg-clay-50"
               >
                 {t('button.cancel')}
-              </button>
-              <button
+              </motion.button>
+              <motion.button
                 type="submit"
                 disabled={isSubmitting}
-                className="flex-1 rounded-full bg-clay-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-clay-700 disabled:opacity-50"
+                whileHover={{ scale: isSubmitting ? 1 : 1.05 }}
+                whileTap={{ scale: isSubmitting ? 1 : 0.95 }}
+                className="flex-1 rounded-2xl bg-gradient-to-r from-sky-500 to-spend-500 px-6 py-4 text-base font-bold text-white shadow-lg hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {isSubmitting ? 'Overfører...' : t('button.transfer')}
-              </button>
+              </motion.button>
             </div>
           </form>
         </motion.div>

@@ -48,6 +48,7 @@ export default function FloatingActionMenu({
       id: 'expense',
       label: t('modal.action.expense'),
       icon: FiShoppingBag,
+      color: 'from-spend-500 to-spend-600',
       onClick: () => {
         setShowSpending(true);
         setIsOpen(false);
@@ -57,6 +58,7 @@ export default function FloatingActionMenu({
       id: 'transfer',
       label: t('modal.action.transfer'),
       icon: FiArrowRight,
+      color: 'from-sky-500 to-sky-600',
       onClick: () => {
         setShowTransfer(true);
         setIsOpen(false);
@@ -66,6 +68,7 @@ export default function FloatingActionMenu({
       id: 'allowance',
       label: t('modal.action.allowance'),
       icon: FiPlus,
+      color: 'from-save-500 to-save-600',
       onClick: () => {
         setShowAllowance(true);
         setIsOpen(false);
@@ -82,29 +85,36 @@ export default function FloatingActionMenu({
 
   return (
     <>
-      <div className="fixed bottom-6 right-6 z-40">
+      <div className="fixed bottom-8 right-8 z-40">
         <AnimatePresence>
           {isOpen && (
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="absolute bottom-16 right-0 mb-2 flex flex-col gap-2"
+              className="absolute bottom-20 right-0 mb-4 flex flex-col gap-3"
             >
               {menuItems.map((item, index) => {
                 const Icon = item.icon;
                 return (
                   <motion.button
                     key={item.id}
-                    initial={{ opacity: 0, x: 20, scale: 0.8 }}
-                    animate={{ opacity: 1, x: 0, scale: 1 }}
-                    exit={{ opacity: 0, x: 20, scale: 0.8 }}
-                    transition={{ delay: index * 0.05 }}
+                    initial={{ opacity: 0, x: 30, scale: 0.5, rotate: -180 }}
+                    animate={{ opacity: 1, x: 0, scale: 1, rotate: 0 }}
+                    exit={{ opacity: 0, x: 30, scale: 0.5, rotate: -180 }}
+                    transition={{ 
+                      delay: index * 0.08,
+                      type: "spring",
+                      stiffness: 200,
+                      damping: 15
+                    }}
+                    whileHover={{ scale: 1.1, x: -4 }}
+                    whileTap={{ scale: 0.95 }}
                     onClick={item.onClick}
-                    className="flex items-center gap-3 rounded-full bg-white px-4 py-3 shadow-lg border border-clay-200 text-clay-900 hover:bg-clay-50 transition whitespace-nowrap"
+                    className={`flex items-center gap-4 rounded-2xl bg-gradient-to-r ${item.color} px-6 py-4 shadow-2xl text-white hover:shadow-3xl transition whitespace-nowrap`}
                   >
-                    <Icon size={20} />
-                    <span className="text-sm font-medium">{item.label}</span>
+                    <Icon size={24} />
+                    <span className="text-base font-bold">{item.label}</span>
                   </motion.button>
                 );
               })}
@@ -113,20 +123,22 @@ export default function FloatingActionMenu({
         </AnimatePresence>
 
         <motion.button
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
+          whileHover={{ scale: 1.1, rotate: 90 }}
+          whileTap={{ scale: 0.9 }}
           onClick={() => setIsOpen(!isOpen)}
-          className={`rounded-full p-4 text-white shadow-lg transition ${
-            isOpen ? 'bg-clay-700' : 'bg-clay-600 hover:bg-clay-700'
+          className={`rounded-full p-5 text-white shadow-2xl transition ${
+            isOpen 
+              ? 'bg-gradient-to-r from-clay-600 to-clay-700' 
+              : 'bg-gradient-to-r from-sky-500 to-spend-500 hover:from-sky-600 hover:to-spend-600'
           }`}
           aria-label={t('modal.action.title')}
           title={`${t('modal.action.title')} (+)`}
         >
           <motion.div
             animate={{ rotate: isOpen ? 45 : 0 }}
-            transition={{ duration: 0.2 }}
+            transition={{ duration: 0.3, type: "spring" }}
           >
-            <FiPlus size={24} />
+            <FiPlus size={28} />
           </motion.div>
         </motion.button>
       </div>

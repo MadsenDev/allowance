@@ -37,42 +37,54 @@ export default function ConfirmModal({
         onClick={onClose}
       >
         <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
-          exit={{ opacity: 0, scale: 0.95 }}
-          transition={{ duration: 0.2 }}
-          className="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl"
+          initial={{ opacity: 0, scale: 0.9, y: 20 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          exit={{ opacity: 0, scale: 0.9, y: 20 }}
+          transition={{ duration: 0.3, type: "spring" }}
+          className={`w-full max-w-md rounded-3xl bg-white p-8 shadow-2xl border-4 ${
+            confirmVariant === 'danger' ? 'border-red-300' : 'border-sky-200'
+          }`}
           onClick={(e) => e.stopPropagation()}
         >
-          <div className="flex items-center justify-between mb-4">
-            <h2 className="text-xl font-semibold text-clay-900">{title}</h2>
-            <button
+          <div className="flex items-center justify-between mb-6">
+            <h2 className={`text-3xl font-bold ${
+              confirmVariant === 'danger' ? 'text-red-600' : 'text-clay-800'
+            }`}>
+              {title}
+            </h2>
+            <motion.button
+              whileHover={{ scale: 1.1, rotate: 90 }}
+              whileTap={{ scale: 0.9 }}
               onClick={onClose}
-              className="rounded-full p-1 text-clay-500 hover:bg-clay-100 hover:text-clay-700"
+              className="rounded-full p-2 text-clay-500 hover:bg-clay-100 hover:text-clay-700 transition"
             >
-              <FiX size={20} />
-            </button>
+              <FiX size={24} />
+            </motion.button>
           </div>
 
-          <p className="text-clay-700 mb-6">{message}</p>
+          <p className="text-lg text-clay-700 mb-8 font-medium">{message}</p>
 
-          <div className="flex gap-3">
-            <button
+          <div className="flex gap-4">
+            <motion.button
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
               onClick={onClose}
-              className="flex-1 rounded-full border border-clay-200 px-4 py-2 text-sm font-medium text-clay-700 transition hover:border-clay-300"
+              className="flex-1 rounded-2xl border-2 border-clay-300 px-6 py-4 text-base font-bold text-clay-700 transition hover:border-clay-400 hover:bg-clay-50"
             >
               {cancelText || t('button.cancel')}
-            </button>
-            <button
+            </motion.button>
+            <motion.button
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
               onClick={handleConfirm}
-              className={`flex-1 rounded-full px-4 py-2 text-sm font-medium text-white transition ${
+              className={`flex-1 rounded-2xl px-6 py-4 text-base font-bold text-white shadow-lg hover:shadow-xl transition ${
                 confirmVariant === 'danger'
-                  ? 'bg-red-600 hover:bg-red-700'
-                  : 'bg-clay-600 hover:bg-clay-700'
+                  ? 'bg-gradient-to-r from-red-500 to-red-600'
+                  : 'bg-gradient-to-r from-sky-500 to-save-500'
               }`}
             >
               {confirmText || t('button.save')}
-            </button>
+            </motion.button>
           </div>
         </motion.div>
       </div>

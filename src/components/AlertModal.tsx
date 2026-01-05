@@ -34,34 +34,60 @@ export default function AlertModal({
         onClick={onClose}
       >
         <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
-          exit={{ opacity: 0, scale: 0.95 }}
-          transition={{ duration: 0.2 }}
-          className="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl"
+          initial={{ opacity: 0, scale: 0.9, y: 20 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          exit={{ opacity: 0, scale: 0.9, y: 20 }}
+          transition={{ duration: 0.3, type: "spring" }}
+          className={`w-full max-w-md rounded-3xl bg-white p-8 shadow-2xl border-4 ${
+            variant === 'success' ? 'border-save-300' :
+            variant === 'error' ? 'border-red-300' :
+            'border-sky-300'
+          }`}
           onClick={(e) => e.stopPropagation()}
         >
-          <div className="flex items-center justify-between mb-4">
-            <div className="flex items-center gap-3">
-              {icon}
-              <h2 className="text-xl font-semibold text-clay-900">{title}</h2>
+          <div className="flex items-center justify-between mb-6">
+            <div className="flex items-center gap-4">
+              <div className={`p-3 rounded-2xl ${
+                variant === 'success' ? 'bg-save-100' :
+                variant === 'error' ? 'bg-red-100' :
+                'bg-sky-100'
+              }`}>
+                {variant === 'success' ? <FiCheckCircle className="text-save-600" size={32} /> :
+                 variant === 'error' ? <FiAlertCircle className="text-red-600" size={32} /> :
+                 <FiInfo className="text-sky-600" size={32} />}
+              </div>
+              <h2 className={`text-3xl font-bold ${
+                variant === 'success' ? 'text-save-600' :
+                variant === 'error' ? 'text-red-600' :
+                'text-sky-600'
+              }`}>
+                {title}
+              </h2>
             </div>
-            <button
+            <motion.button
+              whileHover={{ scale: 1.1, rotate: 90 }}
+              whileTap={{ scale: 0.9 }}
               onClick={onClose}
-              className="rounded-full p-1 text-clay-500 hover:bg-clay-100 hover:text-clay-700"
+              className="rounded-full p-2 text-clay-500 hover:bg-clay-100 hover:text-clay-700 transition"
             >
-              <FiX size={20} />
-            </button>
+              <FiX size={24} />
+            </motion.button>
           </div>
 
-          <p className="text-clay-700 mb-6">{message}</p>
+          <p className="text-lg text-clay-700 mb-8 font-medium">{message}</p>
 
-          <button
+          <motion.button
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
             onClick={onClose}
-            className="w-full rounded-full bg-clay-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-clay-700"
+            className={`w-full rounded-2xl px-6 py-4 text-base font-bold text-white shadow-lg hover:shadow-xl transition ${
+              variant === 'success' ? 'bg-gradient-to-r from-save-500 to-save-600' :
+              variant === 'error' ? 'bg-gradient-to-r from-red-500 to-red-600' :
+              'bg-gradient-to-r from-sky-500 to-sky-600'
+            }`}
           >
             {t('button.save')}
-          </button>
+          </motion.button>
         </motion.div>
       </div>
     </AnimatePresence>
